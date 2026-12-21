@@ -1,5 +1,7 @@
 package com.arrdroid.app.data
 
+import com.arrdroid.app.R
+
 /**
  * The supported arr services.
  */
@@ -17,17 +19,10 @@ enum class ServiceType(val displayNameRes: Int, val defaultPort: Int) {
     }
 }
 
-/**
- * Current connectivity state of a configured service.
- */
 enum class ServiceStatus {
     ONLINE, OFFLINE, CONNECTING, UNKNOWN
 }
 
-/**
- * Statistics returned by each service type. Only the relevant fields are populated
- * depending on the [ServiceType].
- */
 data class ServiceStats(
     val movieCount: Int = 0,
     val seriesCount: Int = 0,
@@ -37,9 +32,6 @@ data class ServiceStats(
     val version: String? = null
 )
 
-/**
- * A single configured arr service instance.
- */
 data class Service(
     val id: String = java.util.UUID.randomUUID().toString(),
     var name: String = "",
@@ -54,16 +46,14 @@ data class Service(
     var stats: ServiceStats = ServiceStats(),
     var lastChecked: Long = 0
 ) {
-    /** Base URL used for API calls, e.g. http://192.168.1.50:7878 */
     fun baseUrl(): String {
-        return if (host.contains("://")) host else "http://$host:$port"
+        return if (host.contains("://")) host.trimEnd('/') else "http://$host:$port"
     }
 
     fun statusTextRes(): Int = when (status) {
         ServiceStatus.ONLINE -> R.string.online
-        ServiceStatus.OFFLINE -> R.string.offline
+        ServiceStatus.OFFLINE, ServiceStatus.UNKNOWN -> R.string.offline
         ServiceStatus.CONNECTING -> R.string.connecting
-        ServiceStatus.UNKNOWN -> R.string.offline
     }
 
     fun statusColorRes(): Int = when (status) {
