@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="accent">#22d3ee</color>
+    <color name="card_bg">#ffffff</color>
+    <color name="connecting">#eab308</color>
+    <color name="divider">#e2e8f0</color>
+    <color name="offline">#ef4444</color>
+    <color name="online">#16a34a</color>
+    <color name="primary">#0f172a</color>
+    <color name="primary_dark">#020617</color>
+    <color name="surface">#ffffff</color>
+    <color name="surface_variant">#f1f5f9</color>
+    <color name="text_primary">#0f172a</color>
+    <color name="text_secondary">#64748b</color>
+    <string name="active_downloads">%d active</string>
+    <string name="add_service">Add Service</string>
+    <string name="api_key">API key</string>
+    <string name="api_key_hint">Get this from the service Settings > General</string>
+    <string name="app_name">ArrDroid</string>
+    <string name="cancel">Cancel</string>
+    <string name="connecting">Connecting…</string>
+    <string name="dashboard_title">Arr Services</string>
+    <string name="delete">Delete</string>
+    <string name="downloads">Downloads</string>
+    <string name="edit">Edit</string>
+    <string name="error_connection">Could not connect to %s</string>
+    <string name="error_invalid_key">Invalid API key for %s</string>
+    <string name="flaresolverr">FlareSolverr</string>
+    <string name="host_port">Host and port (e.g. 192.168.1.50:7878)</string>
+    <string name="movie_count">%d movies</string>
+    <string name="movies">Movies</string>
+    <string name="no_services">No services configured yet.</string>
+    <string name="offline">Offline</string>
+    <string name="online">Online</string>
+    <string name="password">Password</string>
+    <string name="pending_requests">%d pending</string>
+    <string name="radarr">Radarr</string>
+    <string name="refresh">Refresh</string>
+    <string name="requests">Requests</string>
+    <string name="save">Save</string>
+    <string name="seerr">Seerr</string>
+    <string name="series_count">%d series</string>
+    <string name="service_name">Service name</string>
+    <string name="service_offline_subtitle">Unable to reach %s</string>
+    <string name="service_type">Service type</string>
+    <string name="settings_title">Settings</string>
+    <string name="sonarr">Sonarr</string>
+    <string name="status">Status</string>
+    <string name="tap_to_add">Tap \"+ Add Service\" to connect your arr stack.</string>
+    <string name="transmission">Transmission</string>
+    <string name="tv_shows">TV Shows</string>
+    <string name="username">Username</string>
+    <style name="Theme.ArrDroid" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/surface</item>
+        
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/primary</item>
+        
+        <item name="android:statusBarColor" ns1:targetApi="l">?attr/colorPrimaryVariant</item>
+        
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+    </style>
+</resources>

@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/layout_empty_state.xml.flat",
+        "source": "com.arrdroid.app-main-34:/layout/empty_state.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/drawable_ic_add.xml.flat",
+        "source": "com.arrdroid.app-main-34:/drawable/ic_add.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/layout_activity_dashboard.xml.flat",
+        "source": "com.arrdroid.app-main-34:/layout/activity_dashboard.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/layout_item_service.xml.flat",
+        "source": "com.arrdroid.app-main-34:/layout/item_service.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/layout_activity_service.xml.flat",
+        "source": "com.arrdroid.app-main-34:/layout/activity_service.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/drawable_ic_settings.xml.flat",
+        "source": "com.arrdroid.app-main-34:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/mipmap-mdpi_ic_launcher_round.xml.flat",
+        "source": "com.arrdroid.app-main-34:/mipmap-mdpi/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/drawable_ic_refresh.xml.flat",
+        "source": "com.arrdroid.app-main-34:/drawable/ic_refresh.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/menu_dashboard_menu.xml.flat",
+        "source": "com.arrdroid.app-main-34:/menu/dashboard_menu.xml"
+    },
+    {
+        "merged": "com.arrdroid.app-merged_res-32:/mipmap-mdpi_ic_launcher.xml.flat",
+        "source": "com.arrdroid.app-main-34:/mipmap-mdpi/ic_launcher.xml"
+    }
+]

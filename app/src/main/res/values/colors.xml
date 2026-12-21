@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0f172a</color>
+    <color name="primary_dark">#020617</color>
+    <color name="accent">#22d3ee</color>
+    <color name="surface">#ffffff</color>
+    <color name="surface_variant">#f1f5f9</color>
+    <color name="text_primary">#0f172a</color>
+    <color name="text_secondary">#64748b</color>
+    <color name="online">#16a34a</color>
+    <color name="offline">#ef4444</color>
+    <color name="connecting">#eab308</color>
+    <color name="card_bg">#ffffff</color>
+    <color name="divider">#e2e8f0</color>
+</resources>
