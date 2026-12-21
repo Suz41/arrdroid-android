@@ -1,66 +1,83 @@
 # ArrDroid
 
-An Android dashboard app for your arr stack: **Radarr, Sonarr, Seerr, Transmission, and FlareSolverr**.
+A lightweight Android dashboard for managing your self-hosted media services.
+
+ArrDroid brings your **Radarr, Sonarr, Seerr, Transmission, and FlareSolverr** instances into one place.
 
 ## Features
 
-- Add and manage multiple arr service instances
-- View real-time status (online/offline) for each service
-- See key stats at a glance:
-  - **Radarr** — movie count + version
-  - **Sonarr** — series count + version
-  - **Seerr** — pending requests
-  - **Transmission** — active downloads
-  - **FlareSolverr** — health check
-- Pull-to-refresh and per-service refresh
-- Edit or delete services anytime
-- Settings saved locally on your device
+- Manage multiple service instances
+- View service availability and status
+- See service-specific information:
+  - Radarr: movie count and version
+  - Sonarr: series count and version
+  - Seerr: pending requests
+  - Transmission: active downloads
+  - FlareSolverr: health status
+- Refresh all services or individual services
+- Add, edit, and remove service connections
+- Store configuration locally on the device
 
-## How to build
+## Requirements
 
-1. Install **Android Studio** (latest stable).
-2. Open Android Studio → **File → Open** → select this `ArrDroid` folder.
-3. Let Gradle sync and download dependencies.
-4. Connect an Android device or start an emulator.
-5. Click **Run** (▶) to build and install the app.
+- Android 7.0 (API 24) or later
+- A reachable instance of each service you want to connect
 
-Minimum SDK: 24 (Android 7.0)
-Target SDK: 34 (Android 14)
+## Setup
 
-## How to use
+1. Install and open ArrDroid.
+2. Select **Add Service**.
+3. Choose the service type.
+4. Enter a name and the service address, including its port.
+5. Add the API key or authentication details if required.
+6. Save the connection.
 
-1. Open the app — you'll see an empty dashboard.
-2. Tap **+ Add Service**.
-3. Fill in:
-   - **Service name** (e.g. "Radarr")
-   - **Host and port** (e.g. `192.168.1.50:7878`)
-   - **API key** (from the service's Settings → General)
-   - **Username / Password** (only needed if your service requires auth)
-   - **Service type** (Radarr, Sonarr, Seerr, Transmission, or FlareSolverr)
-4. Tap **Save**. The app will poll the service and show its status and stats.
+Your phone must be able to reach the configured server. This can be through the same local network or a VPN.
 
-## Getting API keys
+## Build
 
-- **Radarr / Sonarr**: Settings → General → API Key
-- **Seerr**: Settings → General → API Key
-- **Transmission**: Uses RPC/session auth; leave API key blank if not using it
-- **FlareSolverr**: No API key needed by default; leave blank
+### Android Studio
 
-## Project structure
+1. Open the project in Android Studio.
+2. Allow Gradle to sync.
+3. Select the release build variant.
+4. Build the APK using **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
 
-```
-app/src/main/java/com/arrdroid/app/
-  data/        Service models, API clients, repository (local storage)
-  ui/          Activities and ViewModel (dashboard, add/edit form, settings)
-app/src/main/res/
-  layout/      Screen layouts
-  values/      Strings, colors, themes
-  drawable/    Vector icons
-  mipmap-mdpi/ Launcher icons
+### Command line
+
+```bash
+gradle --no-daemon :app:assembleRelease
 ```
 
-## Notes
+The release APK is generated at:
 
-- The app calls your services directly over your local network. Make sure your phone is on the same network as your server, or set up a VPN/tunnel.
-- `usesCleartextTraffic` is enabled so plain `http://` works on local IPs. For production use over the internet, switch to HTTPS and disable cleartext traffic.
-- Data is stored in `SharedPreferences` on your device only — nothing is sent anywhere else.
+```
+app/build/outputs/apk/release/
+```
+
+GitHub Actions also builds the release APK when relevant changes are pushed to `main`. Download the generated APK from the workflow run's **Artifacts** section.
+
+## Service credentials
+
+- **Radarr / Sonarr:** Settings > General > API Key
+- **Seerr:** Settings > General > API Key
+- **Transmission:** Uses its RPC endpoint and configured authentication
+- **FlareSolverr:** No API key is required by default
+
+## Privacy and network
+
+Service configuration is stored locally on the device using Android SharedPreferences. ArrDroid connects directly to the service addresses you configure.
+
+HTTP connections are supported for local networks. For connections over the internet, use HTTPS and secure your services appropriately.
+
+## Tech stack
+
+- Kotlin
+- Android SDK
+- AndroidX and Material Components
+- OkHttp
+- Kotlin Coroutines
+
+## License
+
+No license has been specified for this repository.
