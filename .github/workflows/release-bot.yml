@@ -1,0 +1,49 @@
+name: Release Bot
+
+on:
+  workflow_run:
+    workflows: ["Build Bot"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish verified release APK
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download verified APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: ArrDroid-apks
+          path: artifacts
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify release APK
+        run: test -s artifacts/release/app-release.apk
+
+      - name: Publish release APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: continuous
+          name: Latest development build
+          prerelease: true
+          make_latest: false
+
+      - name: Upload release APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload continuous artifacts/release/app-release.apk --clobber --repo "$GITHUB_REPOSITORY"

@@ -4,6 +4,8 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 
 /**
  * FlareSolverr API implementation.
@@ -16,10 +18,9 @@ class FlareSolverrApi : ArrApi {
                 val url = "${service.baseUrl()}/v1"
                 val request = okhttp3.Request.Builder()
                     .url(url)
-                    .post(okhttp3.RequestBody.create(
-                        """{"cmd":"sessions.list"}""".toByteArray(),
-                        okhttp3.MediaType.get("application/json")!!
-                    ))
+                    .post(
+                        """{"cmd":"sessions.list"}""".toRequestBody("application/json".toMediaType())
+                    )
                     .build()
                 val response = ApiClient.client.newCall(request).execute()
                 if (response.isSuccessful) ServiceStatus.ONLINE else ServiceStatus.OFFLINE

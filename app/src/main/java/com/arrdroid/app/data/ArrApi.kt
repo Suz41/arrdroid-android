@@ -1,6 +1,8 @@
 package com.arrdroid.app.data
 
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 
 /**
@@ -32,10 +34,10 @@ fun transmissionRpc(
     val request = Request.Builder()
         .url(url)
         .header("X-Transmission-Session-Id", "")
-        .post(okhttp3.RequestBody.create(
-            """{"method":"$method","arguments":$arguments}""".toByteArray(),
-            okhttp3.MediaType.get("application/json")!!
-        ))
+        .post(
+            """{"method":"$method","arguments":$arguments}"""
+                .toRequestBody("application/json".toMediaType())
+        )
         .build()
     return ApiClient.client.newCall(request).execute()
 }

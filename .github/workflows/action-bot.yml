@@ -1,0 +1,48 @@
+name: Action Bot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: actions-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate workflow YAML and actions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Install actionlint
+        run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+
+      - name: Validate workflows
+        id: actionlint
+        run: "$(go env GOPATH)/bin/actionlint -color"
+
+      - name: Add workflow validation summary
+        if: always()
+        env:
+          VALIDATION_OUTCOME: ${{ steps.actionlint.outcome }}
+        run: |
+          {
+            echo "## Workflow validation"
+            echo
+            echo "actionlint (YAML syntax, workflow configuration, and action usage): **$VALIDATION_OUTCOME**"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -63,7 +63,8 @@ class DashboardActivity : AppCompatActivity() {
         lifecycleScope.launch {
             viewModel.services.collect { services ->
                 adapter.submitList(services)
-                binding.emptyView.visibility = if (services.isEmpty()) View.VISIBLE else View.GONE
+                binding.emptyView.root.visibility =
+                    if (services.isEmpty()) View.VISIBLE else View.GONE
             }
         }
 
