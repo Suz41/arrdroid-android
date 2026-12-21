@@ -17,6 +17,8 @@ android {
 
     buildTypes {
         release {
+            // Debug signing keeps CI-generated APKs installable for testing.
+            signingConfig signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
