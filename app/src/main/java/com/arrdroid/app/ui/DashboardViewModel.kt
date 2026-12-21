@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.arrdroid.app.data.ApiFactory
 import com.arrdroid.app.data.Service
 import com.arrdroid.app.data.ServiceRepository
+import com.arrdroid.app.data.ServiceStats
 import com.arrdroid.app.data.ServiceStatus
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,15 +42,7 @@ class DashboardViewModel(
     }
 
     private fun refreshAll(services: List<Service>) {
-        viewModelScope.launch {
-            for (service in services) {
-                try {
-                    refreshService(service)
-                } catch (e: Exception) {
-                    // continue with other services
-                }
-            }
-        }
+        services.forEach(::refreshService)
     }
 
     fun refreshService(service: Service) {
@@ -60,10 +53,7 @@ class DashboardViewModel(
             try {
                 val api = ApiFactory.forType(service.type)
                 val status = api.checkHealth(service)
-                var stats = ServiceStats()
-                if (status == ServiceStatus.ONLINE) {
-                    stats = api.fetchStats(service)
-                }
+                val stats = if (status == ServiceStatus.ONLINE) api.fetchStats(service) else ServiceStats()
                 val finalService = updated.copy(
                     status = status,
                     stats = stats,
@@ -92,8 +82,7 @@ class DashboardViewModel(
     fun addService(service: Service) {
         viewModelScope.launch {
             repository.addService(service)
-            val current = _services.value
-            _services.value = current + service
+            _services.value = _services.value + service
         }
     }
 
@@ -113,7 +102,7 @@ class DashboardViewModel(
     fun deleteService(id: String) {
         viewModelScope.launch {
             repository.deleteService(id)
-            _services.value = _services.value.filter { it.id != id }
+            _services.value = _services.value.filterNot { it.id == id }
         }
     }
 }
